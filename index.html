@@ -32,7 +32,7 @@ body{font-family:system-ui,sans-serif;background:#10201a;color:#f5f1e6;overflow:
 <div id="logobg"></div><div id="slides"></div><div id="veil"></div>
 <div class="lang"><button onclick="setLang('el')">🇬🇷</button><button onclick="setLang('en')">🇬🇧</button></div>
 <div id="clock"></div>
-<div id="brand"><h1>το παρεόσπιτο</h1><p id="tagline">Φύση · Φιλοξενία · Παράδοση · Τεχνολογία — Μαγουλάς, Οροπέδιο Λασιθίου · pareospito@gmail.com · 6942409969</p></div>
+<div id="brand"><h1>το παρεόσπιτο</h1><p id="tagline">Φύση · Φιλοξενία · Παράδοση · Τεχνολογία<br>Μαγουλάς, Οροπέδιο Λασιθίου · pareospito@gmail.com · 6942409969</p></div>
 <button id="tap" onclick="openMenu()">πάτησε με!</button>
 
 <div id="menu">
@@ -60,7 +60,7 @@ document.getElementById('menu').addEventListener('touchstart',arm);
 document.getElementById('slides').addEventListener('click',openMenu);
 
 var T={
-el:{tag:'Φύση · Φιλοξενία · Παράδοση · Τεχνολογία — Μαγουλάς, Οροπέδιο Λασιθίου · pareospito@gmail.com · 6942409969',tap:'πάτησε με!',title:'Καλώς ήρθατε στο παρεόσπιτο',sub:'Ό,τι χρειαστείτε, είμαστε ένα τηλεφώνημα μακριά: 6942409969 (τηλέφωνο / WhatsApp)',cards:[
+el:{tag:'Φύση · Φιλοξενία · Παράδοση · Τεχνολογία<br>Μαγουλάς, Οροπέδιο Λασιθίου · pareospito@gmail.com · 6942409969',tap:'πάτησε με!',title:'Καλώς ήρθατε στο παρεόσπιτο',sub:'Ό,τι χρειαστείτε, είμαστε ένα τηλεφώνημα μακριά: 6942409969 (τηλέφωνο / WhatsApp)',cards:[
 ['Wi-Fi','Starlink 500 Mbps. Δίκτυο και κωδικός: [να συμπληρωθούν]'],
 ['Το σπίτι','Τζάκι με δωρεάν ξύλα, κλιματισμός, μεγάλη smart TV, Novasports, Magenta TV, PlayStation 5, Alexa.'],
 ['Κουζίνα','Ηλεκτρική κουζίνα, air fryer, καφετιέρα espresso με δωρεάν κάψουλες, όλα τα σκεύη. Δωρεάν ρακί και κρασί.'],
@@ -72,7 +72,7 @@ el:{tag:'Φύση · Φιλοξενία · Παράδοση · Τεχνολογ�
 ['Γύρω μας','Δικταίο Άντρο, ανεμόμυλοι Λασιθίου, Κράσι, Μονή Κρουσταλλένιας. Ρωτήστε μας για διαδρομές.'],
 ['Έκτακτη ανάγκη','Ευρωπαϊκός αριθμός έκτακτης ανάγκης: 112. Για οτιδήποτε άλλο: 6942409969.','wide']
 ]},
-en:{tag:'Nature · Hospitality · Tradition · Technology — Magoulas, Lasithi Plateau · pareospito@gmail.com · +30 6942409969',tap:'tap me!',title:'Welcome to pareospito',sub:'Whatever you need, we are one call away: +30 6942409969 (phone / WhatsApp)',cards:[
+en:{tag:'Nature · Hospitality · Tradition · Technology<br>Magoulas, Lasithi Plateau · pareospito@gmail.com · +30 6942409969',tap:'tap me!',title:'Welcome to pareospito',sub:'Whatever you need, we are one call away: +30 6942409969 (phone / WhatsApp)',cards:[
 ['Wi-Fi','Starlink 500 Mbps. Network and password: [to be added]'],
 ['The house','Fireplace with free firewood, air conditioning, large smart TV, Novasports, Magenta TV, PlayStation 5, Alexa.'],
 ['Kitchen','Electric kitchen, air fryer, espresso machine with free capsules, full cookware. Free raki and wine.'],
@@ -84,7 +84,7 @@ en:{tag:'Nature · Hospitality · Tradition · Technology — Magoulas, Lasithi 
 ['Around us','Dikteon Cave, Lasithi windmills, Krasi, Kroustallenia Monastery. Ask us for routes.'],
 ['Emergency','European emergency number: 112. For anything else: +30 6942409969.','wide']
 ]}};
-function setLang(l){curLang=l;tick();var t=T[l];document.getElementById('tagline').textContent=t.tag;document.getElementById('tap').textContent=t.tap;document.getElementById('mtitle').textContent=t.title;document.getElementById('msub').textContent=t.sub;var h='';t.cards.forEach(function(c){h+='<div class="card'+(c[2]?' wide':'')+'"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';});document.getElementById('cards').innerHTML=h;}
+function setLang(l){curLang=l;tick();var t=T[l];document.getElementById('tagline').innerHTML=t.tag;document.getElementById('tap').textContent=t.tap;document.getElementById('mtitle').textContent=t.title;document.getElementById('msub').textContent=t.sub;var h='';t.cards.forEach(function(c){h+='<div class="card'+(c[2]?' wide':'')+'"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';});document.getElementById('cards').innerHTML=h;}
 setLang('el');
 // auto-refresh: pick up updates without manual reload (only when menu closed)
 setInterval(function(){if(!document.getElementById('menu').classList.contains('open')){location.replace(location.pathname+'?v='+Date.now());}},600000);
