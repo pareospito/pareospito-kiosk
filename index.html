@@ -14,7 +14,7 @@ body{font-family:system-ui,sans-serif;background:#10201a;color:#f5f1e6;overflow:
 #brand{position:fixed;left:32px;bottom:28px;z-index:3}
 #brand h1{font-size:54px;font-weight:600;letter-spacing:.5px}
 #brand p{font-size:20px;opacity:.92}
-#clock{position:fixed;right:32px;top:22px;z-index:3;font-size:30px;text-shadow:0 1px 6px #000}
+#clock{position:fixed;right:32px;top:22px;z-index:3;font-size:52px;font-weight:600;text-align:right;text-shadow:0 1px 6px #000}
 #tap{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;background:rgba(16,32,26,.8);border:2px solid #c9a86a;color:#f5f1e6;padding:22px 44px;border-radius:999px;font-size:34px;font-weight:600}
 #menu{position:fixed;inset:0;z-index:5;background:#10201a;display:none;padding:28px;overflow-y:auto}
 #menu.open{display:block}
@@ -32,7 +32,7 @@ body{font-family:system-ui,sans-serif;background:#10201a;color:#f5f1e6;overflow:
 <div id="logobg"></div><div id="slides"></div><div id="veil"></div>
 <div class="lang"><button onclick="setLang('el')">🇬🇷</button><button onclick="setLang('en')">🇬🇧</button></div>
 <div id="clock"></div>
-<div id="brand"><h1>το παρεόσπιτο</h1><p id="tagline">Φύση · Φιλοξενία · Παράδοση · Τεχνολογία — Μαγουλάς, Οροπέδιο Λασιθίου</p></div>
+<div id="brand"><h1>το παρεόσπιτο</h1><p id="tagline">Φύση · Φιλοξενία · Παράδοση · Τεχνολογία — Μαγουλάς, Οροπέδιο Λασιθίου · pareospito@gmail.com · 6942409969</p></div>
 <button id="tap" onclick="openMenu()">πάτησε με!</button>
 
 <div id="menu">
@@ -49,7 +49,8 @@ imgs.forEach(function(src,i){var d=document.createElement('div');d.className='sl
 setInterval(function(){if(!sl.classList.contains('on'))return;var s=sl.children;s[cur].classList.remove('on');cur=(cur+1)%s.length;s[cur].classList.add('on');},7000);
 var idleHome;function armHome(){clearTimeout(idleHome);sl.classList.remove('on');idleHome=setTimeout(function(){sl.classList.add('on');},20000);}
 armHome();document.addEventListener('touchstart',function(){if(!document.getElementById('menu').classList.contains('open'))armHome();});
-function tick(){var d=new Date();var days=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'];document.getElementById('clock').innerHTML=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'<div style="font-size:19px;text-align:right">'+days[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear()+'</div>';}
+var curLang='el';
+function tick(){var d=new Date();var daysEl=['Κυριακή','Δευτέρα','Τρίτη','Τετάρτη','Πέμπτη','Παρασκευή','Σάββατο'];var daysEn=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];var dateStr=curLang=='en'?daysEn[d.getDay()]+' '+(d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear():daysEl[d.getDay()]+' '+d.getDate()+'/'+(d.getMonth()+1)+'/'+d.getFullYear();document.getElementById('clock').innerHTML=('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)+'<div style="font-size:28px;text-align:right">'+dateStr+'</div>';}
 tick();setInterval(tick,20000);
 var idle;
 function openMenu(){document.getElementById('menu').classList.add('open');arm();}
@@ -59,7 +60,7 @@ document.getElementById('menu').addEventListener('touchstart',arm);
 document.getElementById('slides').addEventListener('click',openMenu);
 
 var T={
-el:{tag:'Φύση · Φιλοξενία · Παράδοση · Τεχνολογία — Μαγουλάς, Οροπέδιο Λασιθίου',tap:'πάτησε με!',title:'Καλώς ήρθατε στο παρεόσπιτο',sub:'Ό,τι χρειαστείτε, είμαστε ένα τηλεφώνημα μακριά: 6942409969 (τηλέφωνο / WhatsApp)',cards:[
+el:{tag:'Φύση · Φιλοξενία · Παράδοση · Τεχνολογία — Μαγουλάς, Οροπέδιο Λασιθίου · pareospito@gmail.com · 6942409969',tap:'πάτησε με!',title:'Καλώς ήρθατε στο παρεόσπιτο',sub:'Ό,τι χρειαστείτε, είμαστε ένα τηλεφώνημα μακριά: 6942409969 (τηλέφωνο / WhatsApp)',cards:[
 ['Wi-Fi','Starlink 500 Mbps. Δίκτυο και κωδικός: [να συμπληρωθούν]'],
 ['Το σπίτι','Τζάκι με δωρεάν ξύλα, κλιματισμός, μεγάλη smart TV, Novasports, Magenta TV, PlayStation 5, Alexa.'],
 ['Κουζίνα','Ηλεκτρική κουζίνα, air fryer, καφετιέρα espresso με δωρεάν κάψουλες, όλα τα σκεύη. Δωρεάν ρακί και κρασί.'],
@@ -71,7 +72,7 @@ el:{tag:'Φύση · Φιλοξενία · Παράδοση · Τεχνολογ�
 ['Γύρω μας','Δικταίο Άντρο, ανεμόμυλοι Λασιθίου, Κράσι, Μονή Κρουσταλλένιας. Ρωτήστε μας για διαδρομές.'],
 ['Έκτακτη ανάγκη','Ευρωπαϊκός αριθμός έκτακτης ανάγκης: 112. Για οτιδήποτε άλλο: 6942409969.','wide']
 ]},
-en:{tag:'Nature · Hospitality · Tradition · Technology — Magoulas, Lasithi Plateau',tap:'tap me!',title:'Welcome to pareospito',sub:'Whatever you need, we are one call away: +30 6942409969 (phone / WhatsApp)',cards:[
+en:{tag:'Nature · Hospitality · Tradition · Technology — Magoulas, Lasithi Plateau · pareospito@gmail.com · +30 6942409969',tap:'tap me!',title:'Welcome to pareospito',sub:'Whatever you need, we are one call away: +30 6942409969 (phone / WhatsApp)',cards:[
 ['Wi-Fi','Starlink 500 Mbps. Network and password: [to be added]'],
 ['The house','Fireplace with free firewood, air conditioning, large smart TV, Novasports, Magenta TV, PlayStation 5, Alexa.'],
 ['Kitchen','Electric kitchen, air fryer, espresso machine with free capsules, full cookware. Free raki and wine.'],
@@ -83,6 +84,6 @@ en:{tag:'Nature · Hospitality · Tradition · Technology — Magoulas, Lasithi 
 ['Around us','Dikteon Cave, Lasithi windmills, Krasi, Kroustallenia Monastery. Ask us for routes.'],
 ['Emergency','European emergency number: 112. For anything else: +30 6942409969.','wide']
 ]}};
-function setLang(l){var t=T[l];document.getElementById('tagline').textContent=t.tag;document.getElementById('tap').textContent=t.tap;document.getElementById('mtitle').textContent=t.title;document.getElementById('msub').textContent=t.sub;var h='';t.cards.forEach(function(c){h+='<div class="card'+(c[2]?' wide':'')+'"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';});document.getElementById('cards').innerHTML=h;}
+function setLang(l){curLang=l;tick();var t=T[l];document.getElementById('tagline').textContent=t.tag;document.getElementById('tap').textContent=t.tap;document.getElementById('mtitle').textContent=t.title;document.getElementById('msub').textContent=t.sub;var h='';t.cards.forEach(function(c){h+='<div class="card'+(c[2]?' wide':'')+'"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';});document.getElementById('cards').innerHTML=h;}
 setLang('el');
 </script></body></html>
