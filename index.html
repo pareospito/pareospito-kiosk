@@ -86,4 +86,6 @@ en:{tag:'Nature · Hospitality · Tradition · Technology — Magoulas, Lasithi 
 ]}};
 function setLang(l){curLang=l;tick();var t=T[l];document.getElementById('tagline').textContent=t.tag;document.getElementById('tap').textContent=t.tap;document.getElementById('mtitle').textContent=t.title;document.getElementById('msub').textContent=t.sub;var h='';t.cards.forEach(function(c){h+='<div class="card'+(c[2]?' wide':'')+'"><h3>'+c[0]+'</h3><p>'+c[1]+'</p></div>';});document.getElementById('cards').innerHTML=h;}
 setLang('el');
+// auto-refresh: pick up updates without manual reload (only when menu closed)
+setInterval(function(){if(!document.getElementById('menu').classList.contains('open')){location.replace(location.pathname+'?v='+Date.now());}},600000);
 </script></body></html>
